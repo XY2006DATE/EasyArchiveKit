@@ -21,7 +21,7 @@ try await archive.extract(to: directory, password: "secret") { progress in
 在 `Package.swift` 中添加依赖：
 
 ```swift
-.package(url: "https://github.com/XY2006DATE/EasyArchiveKit.git", branch: "main")
+.package(url: "https://github.com/XY2006DATE/EasyArchiveKit.git", from: "0.1.0")
 ```
 
 ## 支持的格式
