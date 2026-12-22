@@ -1,10 +1,24 @@
 # EasyArchiveKit
 
-用 Swift 编写的解压库，支持主流压缩格式、密码与分卷。没有第三方依赖，适用于 macOS 13、iOS 16、visionOS 1 及以上版本。
+**简体中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md)
+
+用 Swift 编写的解压库，支持主流压缩格式、密码与分卷，没有第三方依赖。
 
 本库只负责解压，不创建压缩包。
 
-## 快速开始
+## 通过 Swift Package Manager 安装
+
+需要 Swift 6.0 或更高版本，支持 iOS 16+、macOS 13+ 和 visionOS 1+。
+
+```swift
+// 包依赖
+.package(url: "https://github.com/XY2006DATE/EasyArchiveKit.git", from: "0.1.0")
+
+// 目标依赖
+.product(name: "EasyArchiveKit", package: "EasyArchiveKit")
+```
+
+## 示例
 
 ```swift
 import EasyArchiveKit
@@ -18,12 +32,6 @@ try await archive.extract(to: directory, password: "secret") { progress in
 }
 ```
 
-在 `Package.swift` 中添加依赖：
-
-```swift
-.package(url: "https://github.com/XY2006DATE/EasyArchiveKit.git", from: "0.1.0")
-```
-
 ## 支持的格式
 
 | 格式 | 压缩算法 | 加密 | 分卷 |
@@ -33,7 +41,7 @@ try await archive.extract(to: directory, password: "secret") { progress in
 | RAR 2.9–4.x | LZ、PPMd、标准过滤器 | AES-128，含文件名加密 | `.part1.rar`、`.r00` |
 | RAR5、RAR7 | LZ、全部过滤器 | AES-256，含文件名加密 | `.part1.rar` |
 | TAR（ustar、GNU、PAX） | 可由下列任一单流格式压缩 | — | — |
-| CPIO、AR、LZH（lh0、lh4–lh7） | | — | — |
+| CPIO、AR、LZH（lh0、lh4–lh7） | — | — | — |
 | 单流 | gz、bz2、xz、lzma、lz、zst、lz4、br、zlib、Z | — | — |
 
 ZIP、7Z、RAR 的自解压程序也可以直接打开。格式根据文件内容识别，不依赖扩展名；Brotli 没有特征码，必须以 `.br` 结尾。
@@ -100,6 +108,8 @@ let archive = try await Archive(volumes: urls)
 swift run -c release eak list 文件.7z
 swift run -c release eak extract -p 密码 -o 输出文件夹 文件.rar
 ```
+
+错误描述和 `eak` 的提示目前只有中文。面向其他语言的用户时，请根据 `ArchiveKitError` 的具体类型显示自己的文案。
 
 ## 测试
 
